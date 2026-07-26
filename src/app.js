@@ -2,9 +2,11 @@ const express = require("express");
 const multer = require("multer");
 const uploadFile = require("./service/storage.service");
 const postModel = require("./models/post.model");
+const cors = require ("cors");
 
 const app = express();
-
+app.use(cors());
+// we use cors because we are using two different ports for backend and frontend so we need to allow cross origin requests . it is a middleware that allows us to do that . it is a security feature of the browser that prevents us from making requests to a different origin than the one that served the web page . so we need to allow cross origin requests from our frontend to our backend .
 app.use(express.json());
 
 // Store file temporarily in memory
