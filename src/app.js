@@ -48,17 +48,21 @@ app.post("/create-post", upload.single("image"), async (req, res) => {
 
 
 app.get("/posts", async (req, res) => {
+    try {
+        const posts = await postModel.find();
 
-    const posts = await postModel.find();
-
-    res.status(200).json({
-        message: "Posts fetched successfully",
-        posts
-    });
-
+        res.status(200).json({
+            message: "Posts fetched successfully",
+            posts
+        });
+    } catch (err) {
+        console.error(err);
+        res.status(500).json({
+            message: "Error fetching posts",
+            error: err.message,
+        });
+    }
 });
-
-module.exports = app;
 
 module.exports = app;
 
